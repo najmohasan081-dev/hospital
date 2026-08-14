@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block active_page %}reports{% endblock %}
+{% block page_title %}Reports{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h2 class="text-2xl font-bold text-navy-900">Hospital Reports</h2>
+  <p class="mt-1 text-sm text-slate-500">A summary of all activity across the hospital.</p>
+</div>
+
+<!-- Overview -->
+<div class="mb-8">
+  <h3 class="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-400">
+    <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+    Overview
+  </h3>
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Patients</p>
+          <p class="mt-2 text-3xl font-bold text-navy-900">{{ report.patients }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-medical-50 text-medical-600"><i data-lucide="users" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Doctors</p>
+          <p class="mt-2 text-3xl font-bold text-navy-900">{{ report.doctors }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-50 text-navy-700"><i data-lucide="stethoscope" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Prescriptions</p>
+          <p class="mt-2 text-3xl font-bold text-navy-900">{{ report.prescriptions }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-rose-600"><i data-lucide="pill" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Medical Records</p>
+          <p class="mt-2 text-3xl font-bold text-navy-900">{{ report.medical_records }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-medical-50 text-medical-600"><i data-lucide="file-text" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Appointments -->
+<div class="mb-8">
+  <h3 class="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-400">
+    <i data-lucide="calendar-clock" class="h-4 w-4"></i>
+    Appointments
+  </h3>
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Total</p>
+          <p class="mt-2 text-3xl font-bold text-navy-900">{{ report.appointments }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 text-sky-600"><i data-lucide="calendar-check-2" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Completed</p>
+          <p class="mt-2 text-3xl font-bold text-emerald-600">{{ report.completed_appointments }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><i data-lucide="clipboard-check" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Scheduled</p>
+          <p class="mt-2 text-3xl font-bold text-amber-600">{{ report.scheduled_appointments }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><i data-lucide="clock" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Cancelled</p>
+          <p class="mt-2 text-3xl font-bold text-red-600">{{ report.cancelled_appointments }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600"><i data-lucide="calendar-x-2" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Laboratory -->
+<div class="mb-8">
+  <h3 class="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-400">
+    <i data-lucide="flask-conical" class="h-4 w-4"></i>
+    Laboratory
+  </h3>
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Total Tests</p>
+          <p class="mt-2 text-3xl font-bold text-navy-900">{{ report.laboratory_tests }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-violet-600"><i data-lucide="flask-conical" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Completed</p>
+          <p class="mt-2 text-3xl font-bold text-emerald-600">{{ report.laboratory_completed }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><i data-lucide="check-circle-2" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Pending</p>
+          <p class="mt-2 text-3xl font-bold text-amber-600">{{ report.laboratory_pending }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><i data-lucide="hourglass" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Financials -->
+<div>
+  <h3 class="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-400">
+    <i data-lucide="wallet" class="h-4 w-4"></i>
+    Financials
+  </h3>
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Total Income (Paid)</p>
+          <p class="mt-2 text-3xl font-bold text-emerald-600">${{ '%.2f'|format(report.total_income) }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><i data-lucide="banknote" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Total Unpaid</p>
+          <p class="mt-2 text-3xl font-bold text-red-600">${{ '%.2f'|format(report.total_unpaid) }}</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600"><i data-lucide="alert-circle" class="h-6 w-6"></i></span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

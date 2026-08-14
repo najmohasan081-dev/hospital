@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block active_page %}completed_appointments{% endblock %}
+{% block page_title %}Completed Appointments{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h2 class="text-2xl font-bold text-navy-900">Completed Appointments</h2>
+  <p class="mt-1 text-sm text-slate-500">A record of all completed appointments.</p>
+</div>
+
+<div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+  <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4">
+    <p class="text-sm text-slate-500">
+      <span class="font-semibold text-navy-900">{{ appointments|length }}</span> completed appointment(s)
+    </p>
+    <a href="{{ url_for('appointments_index') }}"
+      class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+      <i data-lucide="calendar-clock" class="h-4 w-4"></i>
+      View All Appointments
+    </a>
+  </div>
+
+  {% if appointments %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-100 bg-slate-50/60 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <th class="px-4 py-3">Patient</th>
+            <th class="px-4 py-3">Doctor</th>
+            <th class="px-4 py-3">Date</th>
+            <th class="px-4 py-3">Time</th>
+            <th class="px-4 py-3">Reason</th>
+            <th class="px-4 py-3">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for appointment in appointments %}
+            <tr class="transition hover:bg-slate-50/60">
+              <td class="px-4 py-3.5">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-navy-600 to-navy-800 text-xs font-bold text-white">{{ patient_name(appointment.patient_id)[:1]|upper }}</span>
+                  <span class="font-medium text-slate-700">{{ patient_name(appointment.patient_id) }}</span>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-slate-500">{{ doctor_name(appointment.doctor_id) }}</td>
+              <td class="px-4 py-3.5 text-slate-500">{{ appointment.date }}</td>
+              <td class="px-4 py-3.5 text-slate-500">{{ appointment.time }}</td>
+              <td class="max-w-[220px] truncate px-4 py-3.5 text-slate-500">{{ appointment.reason or '&mdash;'|safe }}</td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+                  <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+                  {{ appointment.status }}
+                </span>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="flex flex-col items-center justify-center px-6 py-20 text-center">
+      <span class="flex h-20 w-20 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-400">
+        <i data-lucide="clipboard-check" class="h-10 w-10"></i>
+      </span>
+      <p class="mt-5 text-base font-semibold text-slate-600">No completed appointments</p>
+      <p class="mt-1 text-sm text-slate-400">Completed appointments will appear here once a scheduled appointment is marked as completed.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

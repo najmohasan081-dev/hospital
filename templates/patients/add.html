@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block active_page %}patients{% endblock %}
+{% block page_title %}Add Patient{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h2 class="text-2xl font-bold text-navy-900">Add New Patient</h2>
+  <p class="mt-1 text-sm text-slate-500">Register a new patient in the hospital system.</p>
+</div>
+
+{% set form_heading = 'Patient Information' %}
+{% set form_icon = 'user-plus' %}
+{% set submit_label = 'Save Patient' %}
+{% set patient = patient or none %}
+{% include 'patients/_form.html' %}
+{% endblock %}

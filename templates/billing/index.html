@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block active_page %}billing{% endblock %}
+{% block page_title %}Billing{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <div>
+    <h2 class="text-2xl font-bold text-navy-900">Billing &amp; Payments</h2>
+    <p class="mt-1 text-sm text-slate-500">Manage patient payments and billing records.</p>
+  </div>
+  <a href="{{ url_for('billing_add') }}"
+    class="inline-flex items-center justify-center gap-2 rounded-xl bg-medical-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-medical-200 transition-all duration-200 hover:bg-medical-700 active:scale-[0.98]">
+    <i data-lucide="credit-card" class="h-5 w-5"></i>
+    Add Payment
+  </a>
+</div>
+
+<div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+  <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4">
+    <p class="text-sm text-slate-500">
+      <span class="font-semibold text-navy-900">{{ payments|length }}</span> payment(s) found
+    </p>
+    <div class="flex items-center gap-2 rounded-xl bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">
+      <i data-lucide="wallet" class="h-4 w-4"></i>
+      Total: ${{ '%.2f'|format(total) }}
+    </div>
+  </div>
+
+  {% if payments %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-100 bg-slate-50/60 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <th class="px-4 py-3">ID</th>
+            <th class="px-4 py-3">Patient</th>
+            <th class="px-4 py-3">Service</th>
+            <th class="px-4 py-3">Amount</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3">Date</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for payment in payments %}
+            <tr class="transition hover:bg-slate-50/60">
+              <td class="px-4 py-3.5">
+                <span class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">PAY-{{ '%04d'|format(payment.id) }}</span>
+              </td>
+              <td class="px-4 py-3.5 font-medium text-slate-700">{{ patient_name(payment.patient_id) }}</td>
+              <td class="px-4 py-3.5 text-slate-500">{{ payment.service or '&mdash;'|safe }}</td>
+              <td class="px-4 py-3.5 font-semibold text-slate-700">${{ '%.2f'|format(payment.amount) }}</td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold
+                  {% if payment.status == 'Paid' %} bg-emerald-100 text-emerald-700
+                  {% else %} bg-red-100 text-red-700 {% endif %}">
+                  {{ payment.status }}
+                </span>
+              </td>
+              <td class="px-4 py-3.5 text-slate-500">{{ payment.date or '&mdash;'|safe }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    {% set empty_icon = 'credit-card' %}
+    {% set empty_title = 'No payments available' %}
+    {% set empty_text = 'Add your first payment record to get started.' %}
+    {% set empty_cta = 'Add Payment' %}
+    {% set empty_url = url_for('billing_add') %}
+    {% include 'partials/empty_state.html' %}
+  {% endif %}
+</div>
+{% endblock %}

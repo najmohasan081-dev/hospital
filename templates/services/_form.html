@@ -1,0 +1,47 @@
+<form method="post" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+  <div class="mb-6 flex items-center gap-3 border-b border-slate-100 pb-5">
+    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+      <i data-lucide="concierge-bell" class="h-5 w-5"></i>
+    </span>
+    <div>
+      <h3 class="font-semibold text-navy-900">{{ form_heading }}</h3>
+      <p class="text-sm text-slate-400">Fill in the service details below.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <div>
+      <label for="name" class="mb-1.5 block text-sm font-medium text-slate-700">Service Name <span class="text-red-500">*</span></label>
+      <input type="text" id="name" name="name" required value="{{ service.name if service else '' }}" placeholder="e.g. X-Ray Scan"
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+    </div>
+
+    <div>
+      <label for="price" class="mb-1.5 block text-sm font-medium text-slate-700">Price (USD) <span class="text-red-500">*</span></label>
+      <div class="relative">
+        <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">$</span>
+        <input type="number" id="price" name="price" step="0.01" min="0" required value="{{ '%.2f'|format(service.price) if service else '' }}"
+          placeholder="0.00" class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-4 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+      </div>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="description" class="mb-1.5 block text-sm font-medium text-slate-700">Description</label>
+      <textarea id="description" name="description" rows="3" placeholder="Describe what this service includes"
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">{{ service.description if service else '' }}</textarea>
+    </div>
+  </div>
+
+  <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-end">
+    <a href="{{ url_for('services_index') }}"
+      class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+      <i data-lucide="x" class="h-4 w-4"></i>
+      Cancel
+    </a>
+    <button type="submit"
+      class="inline-flex items-center justify-center gap-2 rounded-xl bg-medical-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-medical-200 transition-all duration-200 hover:bg-medical-700 active:scale-[0.98]">
+      <i data-lucide="save" class="h-4 w-4"></i>
+      {{ submit_label }}
+    </button>
+  </div>
+</form>

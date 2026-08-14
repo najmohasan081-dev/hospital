@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block active_page %}doctors{% endblock %}
+{% block page_title %}Add Doctor{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h2 class="text-2xl font-bold text-navy-900">Add New Doctor</h2>
+  <p class="mt-1 text-sm text-slate-500">Register a new doctor in the hospital system.</p>
+</div>
+
+{% set form_heading = 'Doctor Information' %}
+{% set form_icon = 'user-plus' %}
+{% set submit_label = 'Save Doctor' %}
+{% include 'doctors/_form.html' %}
+{% endblock %}

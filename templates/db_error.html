@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block page_title %}Database Setup Required{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl py-10">
+  <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-100 bg-red-50/60 px-6 py-5 sm:px-8">
+      <div class="flex items-center gap-4">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600">
+          <i data-lucide="database" class="h-6 w-6"></i>
+        </span>
+        <div>
+          <h2 class="text-lg font-bold text-navy-900">Supabase connection error</h2>
+          <p class="text-sm text-slate-500">The database could not be reached.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-6 py-6 sm:px-8">
+      <p class="rounded-xl bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-600">
+        {{ error_message }}
+      </p>
+
+      <div class="mt-6 space-y-4">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-400">To fix this</h3>
+
+        <ol class="list-decimal space-y-2 pl-5 text-sm text-slate-600">
+          <li>Open the <strong>Supabase Dashboard</strong> for your project and go to <strong>SQL Editor</strong>.</li>
+          <li>Paste the contents of <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">schema.sql</code> from this project and click <strong>Run</strong>.</li>
+          <li>Confirm the tables <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">users</code>, <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">patients</code>, <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">doctors</code>, and the rest were created successfully.</li>
+          <li>Restart this Flask app and log in with <strong>admin / admin123</strong>.</li>
+        </ol>
+
+        <div class="rounded-xl border border-medical-100 bg-medical-50 p-4 text-sm text-navy-800">
+          <p class="font-semibold">Already ran the SQL?</p>
+          <p class="mt-1">Check that <code class="rounded bg-white px-1.5 py-0.5 font-mono text-xs">.env</code> contains your
+            <code class="rounded bg-white px-1.5 py-0.5 font-mono text-xs">SUPABASE_URL</code> and
+            <code class="rounded bg-white px-1.5 py-0.5 font-mono text-xs">SUPABASE_ANON_KEY</code>, then reload this page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

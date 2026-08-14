@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block active_page %}laboratory{% endblock %}
+{% block page_title %}Laboratory{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <div>
+    <h2 class="text-2xl font-bold text-navy-900">Laboratory Management</h2>
+    <p class="mt-1 text-sm text-slate-500">Manage laboratory tests and their results.</p>
+  </div>
+  <a href="{{ url_for('laboratory_add') }}"
+    class="inline-flex items-center justify-center gap-2 rounded-xl bg-medical-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-medical-200 transition-all duration-200 hover:bg-medical-700 active:scale-[0.98]">
+    <i data-lucide="flask-conical" class="h-5 w-5"></i>
+    Add Test
+  </a>
+</div>
+
+<div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+  <!-- Toolbar -->
+  <div class="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-sm text-slate-500">
+      <span class="font-semibold text-navy-900">{{ tests|length }}</span> test(s) found
+    </p>
+    <form method="get" action="{{ url_for('laboratory_index') }}" class="relative sm:w-72">
+      <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+      <input type="text" name="q" value="{{ query }}" placeholder="Search by patient, test or status..."
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+      {% if query %}
+        <a href="{{ url_for('laboratory_index') }}" aria-label="Clear search"
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-slate-600">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </a>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Table -->
+  {% if tests %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-100 bg-slate-50/60 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <th class="px-4 py-3">Test ID</th>
+            <th class="px-4 py-3">Patient</th>
+            <th class="px-4 py-3">Test Name</th>
+            <th class="px-4 py-3">Date</th>
+            <th class="px-4 py-3">Result</th>
+            <th class="px-4 py-3">Normal Range</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for test in tests %}
+            <tr class="transition hover:bg-slate-50/60">
+              <td class="px-4 py-3.5">
+                <span class="rounded-lg bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">LAB-{{ '%04d'|format(test.id) }}</span>
+              </td>
+              <td class="px-4 py-3.5 font-medium text-slate-700">{{ patient_name(test.patient_id) }}</td>
+              <td class="px-4 py-3.5 text-slate-500">{{ test.test_name }}</td>
+              <td class="px-4 py-3.5 text-slate-500">{{ test.test_date or '&mdash;'|safe }}</td>
+              <td class="px-4 py-3.5 font-medium text-slate-600">{{ test.result or '&mdash;'|safe }}</td>
+              <td class="px-4 py-3.5 text-slate-500">{{ test.normal_range or '&mdash;'|safe }}</td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold
+                  {% if test.status == 'Completed' %} bg-emerald-100 text-emerald-700
+                  {% elif test.status == 'Cancelled' %} bg-red-100 text-red-700
+                  {% else %} bg-amber-100 text-amber-700 {% endif %}">
+                  {{ test.status }}
+                </span>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="flex items-center justify-end gap-1">
+                  <a href="{{ url_for('laboratory_edit', test_id=test.id) }}" aria-label="Edit"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-medical-50 hover:text-medical-600">
+                    <i data-lucide="pencil" class="h-4 w-4"></i>
+                  </a>
+                  <form method="post" action="{{ url_for('laboratory_delete', test_id=test.id) }}"
+                    onsubmit="return confirm('Are you sure you want to delete this test?');">
+                    <button type="submit" aria-label="Delete"
+                      class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600">
+                      <i data-lucide="trash-2" class="h-4 w-4"></i>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% elif query %}
+    <div class="flex flex-col items-center justify-center px-6 py-16 text-center">
+      <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+        <i data-lucide="search-x" class="h-8 w-8"></i>
+      </span>
+      <p class="mt-4 text-sm font-semibold text-slate-600">No results for &ldquo;{{ query }}&rdquo;</p>
+      <p class="mt-1 text-sm text-slate-400">Try a different patient, test or status.</p>
+    </div>
+  {% else %}
+    {% set empty_icon = 'flask-conical' %}
+    {% set empty_title = 'No laboratory tests available' %}
+    {% set empty_text = 'Add your first laboratory test to get started.' %}
+    {% set empty_cta = 'Add Test' %}
+    {% set empty_url = url_for('laboratory_add') %}
+    {% include 'partials/empty_state.html' %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block active_page %}laboratory{% endblock %}
+{% block page_title %}Add Test{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h2 class="text-2xl font-bold text-navy-900">Add Laboratory Test</h2>
+  <p class="mt-1 text-sm text-slate-500">Register a new laboratory test for a patient.</p>
+</div>
+
+{% set form_heading = 'Test Information' %}
+{% set submit_label = 'Save Test' %}
+{% include 'laboratory/_form.html' %}
+{% endblock %}

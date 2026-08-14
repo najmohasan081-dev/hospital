@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block active_page %}appointments{% endblock %}
+{% block page_title %}New Appointment{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h2 class="text-2xl font-bold text-navy-900">Schedule New Appointment</h2>
+  <p class="mt-1 text-sm text-slate-500">Book an appointment for a patient with a doctor.</p>
+</div>
+
+{% set form_heading = 'Appointment Details' %}
+{% set submit_label = 'Save Appointment' %}
+{% include 'appointments/_form.html' %}
+{% endblock %}

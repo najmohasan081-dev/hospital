@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block active_page %}prescriptions{% endblock %}
+{% block page_title %}New Prescription{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h2 class="text-2xl font-bold text-navy-900">Create New Prescription</h2>
+  <p class="mt-1 text-sm text-slate-500">Write a medicine prescription for a patient.</p>
+</div>
+
+<form method="post" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+  <div class="mb-6 flex items-center gap-3 border-b border-slate-100 pb-5">
+    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+      <i data-lucide="pill" class="h-5 w-5"></i>
+    </span>
+    <div>
+      <h3 class="font-semibold text-navy-900">Prescription Details</h3>
+      <p class="text-sm text-slate-400">Fill in the prescription details below.</p>
+    </div>
+  </div>
+
+  {% if not patients %}
+    <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+      <div class="flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="mt-0.5 h-5 w-5 shrink-0"></i>
+        <div>
+          <p class="font-semibold">Please add data first</p>
+          <p class="mt-0.5 text-amber-700">You need at least one patient to create a prescription. <a href="{{ url_for('patients_add') }}" class="font-semibold underline">Add a patient</a>.</p>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <div>
+      <label for="patient_id" class="mb-1.5 block text-sm font-medium text-slate-700">Patient <span class="text-red-500">*</span></label>
+      <div class="relative">
+        <i data-lucide="user" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <select id="patient_id" name="patient_id" required class="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none" {% if not patients %}disabled{% endif %}>
+          <option value="">Select patient</option>
+          {% for patient in patients %}
+            <option value="{{ patient.id }}">{{ patient.name }} (PAT-{{ '%04d'|format(patient.id) }})</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="doctor_id" class="mb-1.5 block text-sm font-medium text-slate-700">Doctor</label>
+      <div class="relative">
+        <i data-lucide="stethoscope" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <select id="doctor_id" name="doctor_id" class="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+          <option value="">No doctor</option>
+          {% for doctor in doctors %}
+            <option value="{{ doctor.id }}">{{ doctor.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="medicine" class="mb-1.5 block text-sm font-medium text-slate-700">Medicine <span class="text-red-500">*</span></label>
+      <input type="text" id="medicine" name="medicine" required placeholder="e.g. Paracetamol 500mg"
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+    </div>
+
+    <div>
+      <label for="dosage" class="mb-1.5 block text-sm font-medium text-slate-700">Dosage</label>
+      <input type="text" id="dosage" name="dosage" placeholder="e.g. 1 tablet twice a day"
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+    </div>
+
+    <div>
+      <label for="duration" class="mb-1.5 block text-sm font-medium text-slate-700">Duration</label>
+      <input type="text" id="duration" name="duration" placeholder="e.g. 5 days"
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+    </div>
+
+    <div>
+      <label for="date" class="mb-1.5 block text-sm font-medium text-slate-700">Date</label>
+      <div class="relative">
+        <i data-lucide="calendar" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <input type="date" id="date" name="date"
+          class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+      </div>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="instructions" class="mb-1.5 block text-sm font-medium text-slate-700">Instructions</label>
+      <textarea id="instructions" name="instructions" rows="2" placeholder="Additional instructions for the patient"
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none"></textarea>
+    </div>
+  </div>
+
+  <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-end">
+    <a href="{{ url_for('prescriptions_index') }}"
+      class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+      <i data-lucide="x" class="h-4 w-4"></i>
+      Cancel
+    </a>
+    <button type="submit" {% if not patients %}disabled{% endif %}
+      class="inline-flex items-center justify-center gap-2 rounded-xl bg-medical-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-medical-200 transition-all duration-200 hover:bg-medical-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">
+      <i data-lucide="save" class="h-4 w-4"></i>
+      Save Prescription
+    </button>
+  </div>
+</form>
+{% endblock %}

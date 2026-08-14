@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block active_page %}services{% endblock %}
+{% block page_title %}Edit Service{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex items-center gap-3">
+  <a href="{{ url_for('services_index') }}" aria-label="Back"
+    class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition hover:bg-slate-50">
+    <i data-lucide="arrow-left" class="h-5 w-5"></i>
+  </a>
+  <div>
+    <h2 class="text-2xl font-bold text-navy-900">Edit Service</h2>
+    <p class="mt-1 text-sm text-slate-500">Update the details of {{ service.name }}.</p>
+  </div>
+</div>
+
+{% set form_heading = 'Service Information' %}
+{% set submit_label = 'Update Service' %}
+{% include 'services/_form.html' %}
+{% endblock %}

@@ -1,0 +1,108 @@
+<form method="post" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+  <div class="mb-6 flex items-center gap-3 border-b border-slate-100 pb-5">
+    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+      <i data-lucide="flask-conical" class="h-5 w-5"></i>
+    </span>
+    <div>
+      <h3 class="font-semibold text-navy-900">{{ form_heading }}</h3>
+      <p class="text-sm text-slate-400">Fill in the laboratory test details below.</p>
+    </div>
+  </div>
+
+  {% if not patients %}
+    <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+      <div class="flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="mt-0.5 h-5 w-5 shrink-0"></i>
+        <div>
+          <p class="font-semibold">Please add data first</p>
+          <p class="mt-0.5 text-amber-700">You need at least one patient to create a laboratory test. <a href="{{ url_for('patients_add') }}" class="font-semibold underline">Add a patient</a>.</p>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <div>
+      <label for="patient_id" class="mb-1.5 block text-sm font-medium text-slate-700">Patient <span class="text-red-500">*</span></label>
+      <div class="relative">
+        <i data-lucide="user" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <select id="patient_id" name="patient_id" required class="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none" {% if not patients %}disabled{% endif %}>
+          <option value="" {% if not test %}selected{% endif %}>Select patient</option>
+          {% for patient in patients %}
+            <option value="{{ patient.id }}" {% if test and test.patient_id == patient.id %}selected{% endif %}>
+              {{ patient.name }} (PAT-{{ '%04d'|format(patient.id) }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="doctor_id" class="mb-1.5 block text-sm font-medium text-slate-700">Doctor (optional)</label>
+      <div class="relative">
+        <i data-lucide="stethoscope" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <select id="doctor_id" name="doctor_id" class="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+          <option value="">No doctor</option>
+          {% for doctor in doctors %}
+            <option value="{{ doctor.id }}" {% if test and test.doctor_id == doctor.id %}selected{% endif %}>
+              {{ doctor.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="test_name" class="mb-1.5 block text-sm font-medium text-slate-700">Test Name <span class="text-red-500">*</span></label>
+      <input type="text" id="test_name" name="test_name" required value="{{ test.test_name if test else '' }}" placeholder="e.g. Blood Sugar"
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+    </div>
+
+    <div>
+      <label for="test_date" class="mb-1.5 block text-sm font-medium text-slate-700">Test Date</label>
+      <div class="relative">
+        <i data-lucide="calendar" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <input type="date" id="test_date" name="test_date" value="{{ test.test_date if test else '' }}"
+          class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+      </div>
+    </div>
+
+    <div>
+      <label for="result" class="mb-1.5 block text-sm font-medium text-slate-700">Result</label>
+      <input type="text" id="result" name="result" value="{{ test.result if test else '' }}" placeholder="e.g. 95 mg/dL"
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+    </div>
+
+    <div>
+      <label for="normal_range" class="mb-1.5 block text-sm font-medium text-slate-700">Normal Range</label>
+      <input type="text" id="normal_range" name="normal_range" value="{{ test.normal_range if test else '' }}" placeholder="e.g. 70 - 130 mg/dL"
+        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+    </div>
+
+    <div>
+      <label for="status" class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
+      <div class="relative">
+        <i data-lucide="flag" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <select id="status" name="status" class="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm transition focus:border-medical-500 focus:bg-white focus:ring-4 focus:ring-medical-100 outline-none">
+          {% set statuses = ['Pending', 'Completed', 'Cancelled'] %}
+          {% for status in statuses %}
+            <option value="{{ status }}" {% if test and test.status == status %}selected{% endif %}>{{ status }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-end">
+    <a href="{{ url_for('laboratory_index') }}"
+      class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+      <i data-lucide="x" class="h-4 w-4"></i>
+      Cancel
+    </a>
+    <button type="submit" {% if not patients %}disabled{% endif %}
+      class="inline-flex items-center justify-center gap-2 rounded-xl bg-medical-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-medical-200 transition-all duration-200 hover:bg-medical-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">
+      <i data-lucide="save" class="h-4 w-4"></i>
+      {{ submit_label }}
+    </button>
+  </div>
+</form>
